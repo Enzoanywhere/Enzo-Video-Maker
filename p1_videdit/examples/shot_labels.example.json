@@ -1,0 +1,1429 @@
+{
+  "schema": "videdit-shotlabels/1",
+  "vocab": [
+    "close-up of LED display module rear side",
+    "flat ribbon cable and HUB75 connector on module",
+    "red and black power cables connected to module",
+    "receiving card circuit board with chips",
+    "power supply unit for LED screen",
+    "using a power drill to assemble module",
+    "pile of LED modules scattered on the floor",
+    "hands wiring and connecting components",
+    "person assembling LED screen on site",
+    "electronic circuit board macro view"
+  ],
+  "source": "SharePoint real LED-wiring video",
+  "shots": {
+    "shot_000": {
+      "t": 2.31,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.9438
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0313
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0197
+        }
+      ]
+    },
+    "shot_001": {
+      "t": 6.66,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.8985
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0652
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0303
+        }
+      ]
+    },
+    "shot_002": {
+      "t": 11.38,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.7246
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2391
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.015
+        }
+      ]
+    },
+    "shot_003": {
+      "t": 15.92,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.9494
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0489
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0007
+        }
+      ]
+    },
+    "shot_004": {
+      "t": 20.34,
+      "top": [
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.4356
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2961
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1887
+        }
+      ]
+    },
+    "shot_005": {
+      "t": 25.23,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.8374
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1123
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0445
+        }
+      ]
+    },
+    "shot_006": {
+      "t": 29.42,
+      "top": [
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.4573
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.2458
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2359
+        }
+      ]
+    },
+    "shot_007": {
+      "t": 33.77,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.3761
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.293
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2828
+        }
+      ]
+    },
+    "shot_008": {
+      "t": 38.05,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.832
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1294
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0183
+        }
+      ]
+    },
+    "shot_009": {
+      "t": 42.26,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.6508
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1359
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1224
+        }
+      ]
+    },
+    "shot_010": {
+      "t": 46.56,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.7261
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1013
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0834
+        }
+      ]
+    },
+    "shot_011": {
+      "t": 50.36,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.8176
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0662
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0602
+        }
+      ]
+    },
+    "shot_012": {
+      "t": 54.71,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.4109
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.4062
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.136
+        }
+      ]
+    },
+    "shot_013": {
+      "t": 60.04,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.7979
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0793
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0482
+        }
+      ]
+    },
+    "shot_014": {
+      "t": 64.95,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.8624
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1206
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.0066
+        }
+      ]
+    },
+    "shot_015": {
+      "t": 69.12,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.8487
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1017
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0248
+        }
+      ]
+    },
+    "shot_016": {
+      "t": 73.93,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.3453
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.3154
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.3045
+        }
+      ]
+    },
+    "shot_017": {
+      "t": 79.73,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.5527
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2881
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0838
+        }
+      ]
+    },
+    "shot_018": {
+      "t": 85.49,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5717
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1594
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.1256
+        }
+      ]
+    },
+    "shot_019": {
+      "t": 90.46,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.6863
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1212
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0839
+        }
+      ]
+    },
+    "shot_020": {
+      "t": 96.13,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.6264
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.222
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1407
+        }
+      ]
+    },
+    "shot_021": {
+      "t": 101.22,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.8669
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0835
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0355
+        }
+      ]
+    },
+    "shot_022": {
+      "t": 106.0,
+      "top": [
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.6865
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2027
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.0377
+        }
+      ]
+    },
+    "shot_023": {
+      "t": 111.22,
+      "top": [
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.6328
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.303
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0285
+        }
+      ]
+    },
+    "shot_024": {
+      "t": 115.53,
+      "top": [
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.6962
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2737
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0196
+        }
+      ]
+    },
+    "shot_025": {
+      "t": 119.55,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.9227
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0435
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.016
+        }
+      ]
+    },
+    "shot_026": {
+      "t": 123.81,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.6341
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.195
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0866
+        }
+      ]
+    },
+    "shot_027": {
+      "t": 129.0,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.7865
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1241
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0532
+        }
+      ]
+    },
+    "shot_028": {
+      "t": 133.99,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.8825
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0877
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0124
+        }
+      ]
+    },
+    "shot_029": {
+      "t": 138.68,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.9168
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0381
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0275
+        }
+      ]
+    },
+    "shot_030": {
+      "t": 143.91,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.8603
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0812
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0355
+        }
+      ]
+    },
+    "shot_031": {
+      "t": 148.93,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.7541
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1489
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0774
+        }
+      ]
+    },
+    "shot_032": {
+      "t": 153.84,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.47
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.4542
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0568
+        }
+      ]
+    },
+    "shot_033": {
+      "t": 158.25,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.8793
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0585
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0436
+        }
+      ]
+    },
+    "shot_034": {
+      "t": 161.94,
+      "top": [
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.9362
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0387
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0197
+        }
+      ]
+    },
+    "shot_035": {
+      "t": 165.93,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.3499
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.2728
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.2611
+        }
+      ]
+    },
+    "shot_036": {
+      "t": 170.77,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.7293
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1454
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0753
+        }
+      ]
+    },
+    "shot_037": {
+      "t": 175.89,
+      "top": [
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.457
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2235
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1512
+        }
+      ]
+    },
+    "shot_038": {
+      "t": 180.62,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5969
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.3073
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0866
+        }
+      ]
+    },
+    "shot_039": {
+      "t": 185.5,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5162
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1947
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.1716
+        }
+      ]
+    },
+    "shot_040": {
+      "t": 190.54,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.8609
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0521
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0459
+        }
+      ]
+    },
+    "shot_041": {
+      "t": 195.26,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.5445
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1792
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.1767
+        }
+      ]
+    },
+    "shot_042": {
+      "t": 200.39,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.4724
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.3977
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1147
+        }
+      ]
+    },
+    "shot_043": {
+      "t": 205.97,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.4471
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.3961
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1176
+        }
+      ]
+    },
+    "shot_044": {
+      "t": 210.9,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.6281
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.2734
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0779
+        }
+      ]
+    },
+    "shot_045": {
+      "t": 215.68,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.5069
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.3741
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0517
+        }
+      ]
+    },
+    "shot_046": {
+      "t": 220.78,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.4721
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.4354
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0688
+        }
+      ]
+    },
+    "shot_047": {
+      "t": 226.31,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.5478
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.3549
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0403
+        }
+      ]
+    },
+    "shot_048": {
+      "t": 232.07,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.6507
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1827
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.0901
+        }
+      ]
+    },
+    "shot_049": {
+      "t": 237.09,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.9114
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0649
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0076
+        }
+      ]
+    },
+    "shot_050": {
+      "t": 242.66,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5349
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.2145
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.1986
+        }
+      ]
+    },
+    "shot_051": {
+      "t": 247.94,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.726
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.2017
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0302
+        }
+      ]
+    },
+    "shot_052": {
+      "t": 252.34,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.8984
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0553
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0331
+        }
+      ]
+    },
+    "shot_053": {
+      "t": 257.56,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.4494
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.3522
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0964
+        }
+      ]
+    },
+    "shot_054": {
+      "t": 262.41,
+      "top": [
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.3251
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.2131
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2009
+        }
+      ]
+    },
+    "shot_055": {
+      "t": 266.95,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.6869
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.1712
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0833
+        }
+      ]
+    },
+    "shot_056": {
+      "t": 271.22,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5914
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.319
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0447
+        }
+      ]
+    },
+    "shot_057": {
+      "t": 275.69,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.625
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.2134
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.1297
+        }
+      ]
+    },
+    "shot_058": {
+      "t": 281.19,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5476
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.4393
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.0058
+        }
+      ]
+    },
+    "shot_059": {
+      "t": 286.57,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5717
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.3115
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.076
+        }
+      ]
+    },
+    "shot_060": {
+      "t": 292.15,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.9703
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0221
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.007
+        }
+      ]
+    },
+    "shot_061": {
+      "t": 297.44,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.8422
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.1232
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0165
+        }
+      ]
+    },
+    "shot_062": {
+      "t": 302.46,
+      "top": [
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.5173
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.3193
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0822
+        }
+      ]
+    },
+    "shot_063": {
+      "t": 307.78,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5731
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.2046
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.2022
+        }
+      ]
+    },
+    "shot_064": {
+      "t": 312.96,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5833
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1914
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.1875
+        }
+      ]
+    },
+    "shot_065": {
+      "t": 318.0,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.9928
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0033
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0029
+        }
+      ]
+    },
+    "shot_066": {
+      "t": 323.38,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.7632
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.1359
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0465
+        }
+      ]
+    },
+    "shot_067": {
+      "t": 329.49,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.568
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.4229
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0042
+        }
+      ]
+    },
+    "shot_068": {
+      "t": 335.13,
+      "top": [
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.5084
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.445
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.028
+        }
+      ]
+    },
+    "shot_069": {
+      "t": 340.29,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.6534
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.2047
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.077
+        }
+      ]
+    },
+    "shot_070": {
+      "t": 344.82,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.5962
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.2304
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0763
+        }
+      ]
+    },
+    "shot_071": {
+      "t": 349.39,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.7022
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.1044
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0839
+        }
+      ]
+    },
+    "shot_072": {
+      "t": 354.78,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5768
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.3909
+        },
+        {
+          "label": "using a power drill to assemble module",
+          "score": 0.021
+        }
+      ]
+    },
+    "shot_073": {
+      "t": 360.82,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.9858
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0128
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.0008
+        }
+      ]
+    },
+    "shot_074": {
+      "t": 367.11,
+      "top": [
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.8955
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.0774
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0075
+        }
+      ]
+    },
+    "shot_075": {
+      "t": 372.26,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.5841
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.3259
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0591
+        }
+      ]
+    },
+    "shot_076": {
+      "t": 376.89,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.463
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.2968
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1914
+        }
+      ]
+    },
+    "shot_077": {
+      "t": 381.96,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.4335
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.3269
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1803
+        }
+      ]
+    },
+    "shot_078": {
+      "t": 386.36,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.6883
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.2792
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.0195
+        }
+      ]
+    },
+    "shot_079": {
+      "t": 390.53,
+      "top": [
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.6249
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.297
+        },
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.0689
+        }
+      ]
+    },
+    "shot_080": {
+      "t": 395.07,
+      "top": [
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.4832
+        },
+        {
+          "label": "power supply unit for LED screen",
+          "score": 0.2281
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.1961
+        }
+      ]
+    },
+    "shot_081": {
+      "t": 399.13,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.4998
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.3479
+        },
+        {
+          "label": "red and black power cables connected to module",
+          "score": 0.109
+        }
+      ]
+    },
+    "shot_082": {
+      "t": 402.47,
+      "top": [
+        {
+          "label": "hands wiring and connecting components",
+          "score": 0.4153
+        },
+        {
+          "label": "person assembling LED screen on site",
+          "score": 0.3615
+        },
+        {
+          "label": "pile of LED modules scattered on the floor",
+          "score": 0.1188
+        }
+      ]
+    }
+  }
+}
