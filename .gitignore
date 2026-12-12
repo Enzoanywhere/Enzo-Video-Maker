@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+*.zip
+*.mov
+*.mp4
+*.wav
+frames_b64.json
+work/
