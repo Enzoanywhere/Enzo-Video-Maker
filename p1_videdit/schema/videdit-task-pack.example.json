@@ -1,0 +1,78 @@
+{
+  "schema": "videdit-task-pack/1",
+  "meta": {
+    "title": "示例短片",
+    "note": "三段式：云端 CLIP 打标 → 本地 LLM 产 EDL + 人工审片 → 云端 ffmpeg 渲染",
+    "createdAt": "2026-12-11T23:40:00+08:00"
+  },
+  "engine": {
+    "accelerator": "nvidiaTeslaT4",
+    "licence": "素材与模型权重须为已授权用途；CLIP (openai) 权重为 MIT，ffmpeg 为 LGPL/GPL 视构建而定"
+  },
+  "material": {
+    "sharepointUrl": "https://tenant.sharepoint.com/:v:/g/personal/example_user/<SHARE_TOKEN>?e=<PASSCODE>",
+    "driveFileId": "",
+    "zipName": "clips.zip",
+    "expectedEntries": 0,
+    "segmentSec": 20,
+    "proxyResolution": 720,
+    "note": "二选一：sharepointUrl（单个长视频，Session+FedAuth 下载后按 segmentSec 切场景）或 driveFileId（zip 多片段，gdown 拉）。实测 SharePoint 分享须设为'知道链接的任何人'；视频为竖屏 1080x1920 带 -90 旋转，ffmpeg 自动处理"
+  },
+  "narration": {
+    "wav": {
+      "driveFileId": "",
+      "uploadedB64": "",
+      "path": "/kaggle/temp/narration.wav"
+    },
+    "durationSec": 0,
+    "note": "VoiceStudio 生成的配音 WAV；二选一：Drive fileId 或内嵌 base64（短音频可内嵌）"
+  },
+  "vision": {
+    "model": "openai/clip-vit-base-patch32",
+    "labels": [
+      "hands wiring LED display modules",
+      "back side of LED matrix modules",
+      "flat ribbon cable connected to module",
+      "red and black power cables",
+      "receiving card circuit board",
+      "power supply unit for LED screen",
+      "pile of LED modules on the floor",
+      "using a power drill on module",
+      "close-up of electronic circuit board",
+      "person assembling LED screen"
+    ],
+    "framesPerClip": 1,
+    "topK": 3,
+    "minScore": 0.0,
+    "device": "auto",
+    "note": "CLIP zero-shot 打标：每片段抽 N 帧，对候选标签算相似度取 topK；device=auto 时 Kaggle T4 用 cuda"
+  },
+  "edl": {
+    "fps": 30,
+    "resolution": [1920, 1080],
+    "targetMaxSec": 600,
+    "shots": [
+      {
+        "id": "s01",
+        "clip": "clip_01.mp4",
+        "clipIn": 0.0,
+        "clipOut": 4.5,
+        "narrationIn": 0.0,
+        "narrationOut": 4.5,
+        "label": "a person talking to camera",
+        "transition": "cut"
+      }
+    ],
+    "note": "EDL 由本地 LLM 读 labels.json 提案、人工审片确认；clipIn/Out 是素材内时间，narrationIn/Out 是成片时间轴；transition: cut|fade"
+  },
+  "stages": {
+    "runLabel": true,
+    "runRender": false,
+    "note": "runLabel: 生成打标 Notebook（CPU 即可）；runRender: 生成渲染 Notebook（需 EDL.shots 非空）"
+  },
+  "instructions": [
+    "Stage 1: python build_videdit_notebook.py --pack this.json --stage label → push → 下载 labels.json",
+    "Stage 2: 本地 LLM 读 labels.json + 配音文稿 → 生成 EDL.shots，人工审片修正",
+    "Stage 3: 回填 material.driveFileId / narration / edl.shots，--stage render → push → 下载 final.mp4"
+  ]
+}
