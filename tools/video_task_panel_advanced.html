@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频生成任务包 · 操作面板</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2740; --muted:#6b7590;
+    --line:#e5e9f2; --brand:#4f46e5; --brand2:#7c3aed; --ok:#0f9d58;
+    --chip:#eef0fb; --warn:#b45309; --danger:#c0392b; --shadow:0 6px 22px rgba(40,50,90,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  header{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;padding:26px 0 22px;
+    box-shadow:0 4px 18px rgba(79,70,229,.28)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header h1{margin:0 0 6px;font-size:23px;letter-spacing:.3px}
+  header p{margin:0;opacity:.9;font-size:13px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .bar button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;
+    padding:8px 16px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+  .bar button:hover{background:rgba(255,255,255,.28)}
+  main{max-width:1080px;margin:20px auto 80px;padding:0 22px;
+    display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .card.full{grid-column:1/-1}
+  .card h2{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .card h2 .no{background:var(--chip);color:var(--brand);font-size:12px;padding:2px 9px;border-radius:20px;font-weight:700}
+  .card .desc{color:var(--muted);font-size:12px;margin:0 0 14px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);
+    border-radius:9px;background:#fbfcfe;color:var(--ink);font-size:13px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:#fff;
+    box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+  textarea{resize:vertical;min-height:64px}
+  .row{display:flex;gap:10px;align-items:end}
+  .row>*{flex:1}
+  .row .btn-min{flex:0 0 auto}
+  .inline{display:flex;align-items:center;gap:9px;margin:12px 0}
+  .inline label{margin:0;font-weight:600;color:var(--ink)}
+  .switch{position:relative;width:40px;height:22px;flex:0 0 auto}
+  .switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:#cfd5e4;border-radius:22px;cursor:pointer;transition:.2s}
+  .slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;
+    border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked+.slider{background:var(--brand)}
+  .switch input:checked+.slider:before{transform:translateX(18px)}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .list{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px;background:#fafbff}
+  .item{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .item:last-child{margin-bottom:0}
+  .item input,.item select{padding:7px 9px;font-size:12.5px}
+  .item .del{background:#fee;color:#c0392b;border:1px solid #f5c6cb;border-radius:7px;
+    padding:6px 10px;cursor:pointer;font-size:12px;flex:0 0 auto}
+  .add{background:var(--chip);color:var(--brand);border:1px dashed #b9bff0;border-radius:8px;
+    padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600;margin-top:8px}
+  .add:hover{background:#e3e6fb}
+  .tag{display:inline-block;background:var(--chip);color:var(--brand);padding:3px 9px;border-radius:6px;
+    font-size:11.5px;margin:2px 4px 2px 0}
+  .preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .preset span{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:11.5px;color:var(--muted)}
+  .preset span:hover{border-color:var(--brand);color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .opt{background:#fafbff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .opt .inline{margin:6px 0}
+  footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+    padding:12px 0;box-shadow:0 -4px 18px rgba(40,50,90,.06);z-index:10}
+  footer .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .gen{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border:none;
+    padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+  .gen:hover{filter:brightness(1.08)}
+  .ghost{background:#fff;border:1px solid var(--line);padding:11px 18px;border-radius:10px;
+    cursor:pointer;font-size:13px;color:var(--ink)}
+  .status{font-size:12.5px;color:var(--ok);font-weight:600}
+  .modal{display:none;position:fixed;inset:0;background:rgba(20,25,45,.55);z-index:30;padding:30px;overflow:auto}
+  .modal .box{background:#fff;border-radius:14px;max-width:900px;margin:0 auto;padding:22px}
+  .modal h3{margin:0 0 12px}
+  .modal pre{background:#111827;color:#d1e7ff;padding:18px;border-radius:10px;overflow:auto;
+    font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:60vh}
+  .modal .pbar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* 拖拽导入 */
+  .dropzone{border:2px dashed #b9bff0;background:#f8f9ff;border-radius:14px;padding:26px 18px;text-align:center;
+    cursor:pointer;transition:.18s;color:var(--muted)}
+  .dropzone:hover{background:#f0f2ff}
+  .dropzone.drag{border-color:var(--brand);background:#eaeaff;transform:scale(1.005)}
+  .dropzone b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+  .dropzone .icon{font-size:26px;line-height:1;margin-bottom:8px}
+  .imp-list{margin-top:12px;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .imp{display:flex;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid #f1f3f9;font-size:12px}
+  .imp:last-child{border-bottom:none}
+  .imp .kind{flex:0 0 58px;font-weight:700;font-size:11px;text-align:center;border-radius:5px;padding:2px 0}
+  .k-video{background:#e8f0ff;color:#2563eb}.k-image{background:#eaf7ee;color:#0f9d58}
+  .k-audio{background:#fff1e6;color:#c2410c}.k-script{background:#f3ecff;color:#7c3aed}
+  .k-json{background:#e6f7f7;color:#0e7490}.k-other{background:#f1f3f7;color:#6b7590}
+  .imp .nm{flex:0 0 34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .imp .pa{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:11px}
+  .imp .rm{flex:0 0 auto;border:none;background:none;color:#c0392b;cursor:pointer;font-size:13px}
+  .imp .bad{color:var(--danger)}
+  .rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  /* 校验报告 */
+  .vsum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .vsum span{font-size:12px;font-weight:700;border-radius:20px;padding:4px 12px}
+  .v-ok{background:#e8f7ee;color:#0f9d58}.v-err{background:#fee;color:var(--danger)}.v-warn{background:#fff4e5;color:var(--warn)}
+  .vrow{border-left:3px solid var(--danger);background:#fff6f6;padding:8px 12px;margin-bottom:7px;border-radius:0 8px 8px 0;font-size:12.5px;cursor:pointer}
+  .vrow.w{border-left-color:var(--warn);background:#fffaf0}
+  .vrow b{color:var(--brand);margin-right:8px;font-size:11.5px}
+  .bgmbox{background:#f6f7ff;border:1px solid #dfe3fb;border-radius:10px;padding:12px;margin-top:10px}
+  .bgmbox code{display:block;background:#111827;color:#d1e7ff;padding:9px 11px;border-radius:7px;
+    font:11.5px/1.5 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:6px}
+  @media(max-width:760px){main{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.imp .nm{flex-basis:30%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>视频生成任务包 · 操作面板</h1>
+  <p>拖拽本地文件/文件夹自动识别 → 校验 → 一键生成任务包 JSON。之后在任意新任务里把 JSON 发给我，我按此工程执行。</p>
+  <div class="bar">
+    <button type="button" onclick="loadExample()">载入示例（M6100）</button>
+    <button type="button" onclick="validateForm()">校验任务包</button>
+    <button type="button" onclick="resetAll()">清空表单</button>
+  </div>
+</div></header>
+
+<main>
+  <!-- 00 拖拽导入 / JSON 校验 -->
+  <section class="card full">
+    <h2><span class="no">00</span>快速导入 · 拖拽本地文件夹 / 文件</h2>
+    <p class="desc">把素材文件夹、配音、脚本或已有任务包 JSON 直接拖进来。面板按扩展名自动分流到下面各栏；支持整个文件夹递归识别。</p>
+    <div class="grid2">
+      <div>
+        <div class="dropzone" id="dropzone">
+          <div class="icon">⇩</div>
+          <b>拖入文件或文件夹</b>
+          <div>也可以点击这里选择整个文件夹</div>
+        </div>
+        <input type="file" id="dirPicker" webkitdirectory directory multiple style="display:none">
+        <input type="file" id="filePicker" multiple style="display:none">
+        <label>基准目录（用于把相对路径补全为绝对路径）</label>
+        <input type="text" id="imp_base" placeholder="例：~/video-projects">
+        <div class="hint">浏览器通常隐藏绝对路径：在 Finder 选中任意文件按 Option+Command+C 复制路径，粘贴到这里即可补全整批文件。若运行环境直接暴露绝对路径会自动填充。</div>
+        <div class="inline"><label>拖拽后自动填入表单</label>
+          <div class="switch"><input type="checkbox" id="imp_auto" checked><span class="slider"></span></div>
+        </div>
+        <div class="rowbtn">
+          <button type="button" class="ghost" onclick="$('dirPicker').click()">选择文件夹</button>
+          <button type="button" class="ghost" onclick="$('filePicker').click()">选择文件</button>
+          <button type="button" class="ghost" onclick="applyImports()">重新应用导入</button>
+          <button type="button" class="ghost" onclick="clearImports()">清空导入</button>
+        </div>
+      </div>
+      <div>
+        <label>粘贴任务包 JSON（可校验 / 载入表单）</label>
+        <textarea id="json_in" placeholder='{"schema":"videdit-task-pack/2", ...}' style="min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px"></textarea>
+        <div class="rowbtn">
+          <button type="button" class="ghost" onclick="validatePastedJSON()">校验这段 JSON</button>
+          <button type="button" class="ghost" onclick="loadPastedJSON()">载入到表单</button>
+        </div>
+        <div class="hint">拖入 .json 文件也会自动读取。校验会按 videdit-task-pack/2 契约检查 schema、内容、素材、路径与工程约束。</div>
+      </div>
+    </div>
+    <div class="imp-list" id="imp_list"></div>
+  </section>
+
+  <!-- 1 基本信息 -->
+  <section class="card">
+    <h2><span class="no">01</span>基本信息</h2>
+    <p class="desc">给这次任务起个名字，便于归档。</p>
+    <label>任务标题</label>
+    <input type="text" id="meta_title" placeholder="例：M6100 套件测评 · 竖屏成片">
+    <label>备注</label>
+    <textarea id="meta_note" placeholder="可选：这版想重点突出什么、避免什么"></textarea>
+  </section>
+
+  <!-- 2 输出规格 -->
+  <section class="card">
+    <h2><span class="no">02</span>输出规格 / 屏幕尺寸</h2>
+    <p class="desc">选择画幅。素材为竖屏时，非竖屏画幅会裁切或加模糊边。</p>
+    <label>画幅</label>
+    <select id="out_aspect" onchange="updRes()">
+      <option value="9:16">9:16 竖屏 · 1080×1920（抖音/视频号/Reels）</option>
+      <option value="16:9">16:9 横屏 · 1920×1080（B站/YouTube）</option>
+      <option value="1:1">1:1 方形 · 1080×1080（朋友圈/feed）</option>
+      <option value="4:5">4:5 · 1080×1350（小红书/Ins）</option>
+      <option value="3:4">3:4 · 1080×1440（小红书竖版）</option>
+      <option value="2.39:1">2.39:1 · 2048×858（电影宽银幕）</option>
+      <option value="custom">自定义</option>
+    </select>
+    <div class="grid2" style="margin-top:10px">
+      <div><label>宽</label><input type="number" id="out_w" value="1080"></div>
+      <div><label>高</label><input type="number" id="out_h" value="1920"></div>
+    </div>
+    <label>画幅处理方式</label>
+    <select id="out_policy">
+      <option value="pad">pad · 模糊填充，保留全画面（推荐）</option>
+      <option value="crop">crop · 裁切填满，可能丢失边缘</option>
+      <option value="scale">scale · 拉伸填满（不推荐，会变形）</option>
+    </select>
+    <div class="grid2" style="margin-top:10px">
+      <div><label>时长策略</label><select id="out_dur">
+        <option value="follow_narration">跟随配音时长（推荐）</option>
+        <option value="fixed">固定秒数</option>
+      </select></div>
+      <div><label>fps</label><select id="out_fps"><option>30</option><option>24</option><option>60</option></select></div>
+    </div>
+    <div id="fixed_box" style="display:none"><label>固定时长（秒）</label><input type="number" id="out_fixed" value="60"></div>
+  </section>
+
+  <!-- 3 配音与脚本 -->
+  <section class="card">
+    <h2><span class="no">03</span>配音与脚本</h2>
+    <p class="desc">配音时长即成片时长。开启字级对齐可大幅提升画面与配音的关联度。</p>
+    <label>配音文件（本机路径或链接，也可直接拖进来）</label>
+    <input type="text" id="nar_src" placeholder="/Users/.../voice.wav 或 https://...">
+    <label>脚本文件（可选，用于字幕与关键词触发）</label>
+    <input type="text" id="nar_script" placeholder="/Users/.../script.txt">
+    <label>对齐模式（关键）</label>
+    <select id="nar_align">
+      <option value="word">word · 字级时间戳，切点落在语义节点（推荐）</option>
+      <option value="sentence">sentence · 句级边界，镜头更稳</option>
+      <option value="paragraph">paragraph · 段落匀速（旧版，关联度低）</option>
+    </select>
+    <label>ASR 语言</label>
+    <select id="nar_lang"><option value="zh">中文 zh</option><option value="en">英文 en</option></select>
+    <div class="inline"><label>启用 ASR 字级对齐</label>
+      <div class="switch"><input type="checkbox" id="nar_asr" checked><span class="slider"></span></div>
+    </div>
+  </section>
+
+  <!-- 4 视频素材 -->
+  <section class="card full">
+    <h2><span class="no">04</span>视频素材</h2>
+    <p class="desc">每行一个。来源可填 SharePoint / Drive 直链、本机路径，或整个 SharePoint 文件夹链接（自动列出文件）；也可整文件夹拖入。</p>
+    <div class="list" id="vid_list"></div>
+    <button type="button" class="add" onclick="addVid()">+ 添加视频素材</button>
+    <div class="hint">提示：SharePoint 文件直链形如 https://.../文件名.MOV?download=1；文件夹分享链接也可直接填，会自动列出。</div>
+  </section>
+
+  <!-- 5 图片素材 -->
+  <section class="card full">
+    <h2><span class="no">05</span>图片素材（细节特写 / 插图）</h2>
+    <p class="desc">静态图片会按设定时长转成镜头，可用于细节特写、产品图、示意图。</p>
+    <div class="list" id="img_list"></div>
+    <button type="button" class="add" onclick="addImg()">+ 添加图片素材</button>
+  </section>
+
+  <!-- 6 素材理解 -->
+  <section class="card">
+    <h2><span class="no">06</span>素材理解与匹配</h2>
+    <p class="desc">AI 识别每段画面内容，用于按配音语义检索镜头。</p>
+    <label>匹配模式</label>
+    <select id="vis_mode">
+      <option value="semantic_search">semantic_search · 语义检索 + rerank（关联度最高，需 LLM）</option>
+      <option value="zero_shot">zero_shot · CLIP 零样本打分（快，无 LLM）</option>
+    </select>
+    <label>素材内容标签词表（每行一个，越贴近素材越准）</label>
+    <textarea id="vis_labels" placeholder="后拨特写&#10;飞轮齿片&#10;链条&#10;手握零件&#10;整车&#10;工具操作"></textarea>
+    <div class="preset" id="vis_presets"></div>
+    <div class="inline"><label>启用人脸过滤（成片不出现脸）</label>
+      <div class="switch"><input type="checkbox" id="face_on" checked><span class="slider"></span></div>
+    </div>
+    <div class="inline"><label>严格模式（宁可少用镜头）</label>
+      <div class="switch"><input type="checkbox" id="face_strict" checked><span class="slider"></span></div>
+    </div>
+  </section>
+
+  <!-- 7 编排策略 -->
+  <section class="card">
+    <h2><span class="no">07</span>编排策略</h2>
+    <p class="desc">决定画面如何铺到配音时间轴，以及素材用得多不多、乱不乱。</p>
+    <label>编排模式</label>
+    <select id="ed_strategy">
+      <option value="semantic_align">semantic_align · 逐句语义对齐（有叙事，推荐）</option>
+      <option value="ambient">ambient · 氛围铺底（素材仅作背景）</option>
+      <option value="hybrid">hybrid · 关键句对齐 + 其余铺底</option>
+    </select>
+    <div class="grid2" style="margin-top:10px">
+      <div><label>最短镜头（秒）</label><input type="number" id="ed_min" value="3"></div>
+      <div><label>最长镜头（秒）</label><input type="number" id="ed_max" value="7"></div>
+    </div>
+    <label>素材覆盖率目标（越高用得越多）</label>
+    <input type="number" id="ed_cover" value="85" min="0" max="100">
+    <div class="hint">表示成片至少用到 85% 的候选镜头，防止只反复用少数几个。</div>
+    <label>单个镜头最多复用次数</label>
+    <input type="number" id="ed_reuse" value="3" min="1">
+    <div class="inline"><label>相邻镜头不重复</label>
+      <div class="switch"><input type="checkbox" id="ed_adj" checked><span class="slider"></span></div>
+    </div>
+    <label>句间转场</label>
+    <select id="ed_trans"><option value="fade">fade · 淡入淡出</option><option value="cut">cut · 硬切</option><option value="dissolve">dissolve · 叠化</option></select>
+  </section>
+
+  <!-- 8 画面叠加 -->
+  <section class="card full">
+    <h2><span class="no">08</span>画面叠加元素</h2>
+    <p class="desc">字幕、标题、关键词屏显、细节特写——这些能显著提升信息密度与观感。</p>
+    <div class="grid2">
+      <div class="opt">
+        <div class="inline"><label>字幕</label><div class="switch"><input type="checkbox" id="sub_on" checked><span class="slider"></span></div></div>
+        <label>字幕来源</label><select id="sub_src"><option value="asr">asr · 配音识别</option><option value="script">script · 脚本文本</option></select>
+        <label>字幕样式</label><select id="sub_style">
+          <option value="bottom_bold">底部加粗白字黑描边（推荐）</option>
+          <option value="karaoke">逐字高亮卡拉OK</option>
+          <option value="box">底框字幕</option>
+        </select>
+        <label>每行最多字数</label><input type="number" id="sub_max" value="16">
+      </div>
+      <div class="opt">
+        <div class="inline"><label>片头 / 章节标题</label><div class="switch"><input type="checkbox" id="title_on"><span class="slider"></span></div></div>
+        <div class="list" id="title_list"></div>
+        <button type="button" class="add" onclick="addTitle()">+ 添加标题</button>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="opt">
+        <div class="inline"><label>关键词屏幕显示</label><div class="switch"><input type="checkbox" id="kw_on"><span class="slider"></span></div></div>
+        <p class="hint">文稿出现该词时自动在屏幕打出，或按时间点显示。</p>
+        <div class="list" id="kw_list"></div>
+        <button type="button" class="add" onclick="addKw()">+ 添加关键词</button>
+      </div>
+      <div class="opt">
+        <div class="inline"><label>细节图片特写</label><div class="switch"><input type="checkbox" id="ins_on"><span class="slider"></span></div></div>
+        <p class="hint">在指定时间点插入图片并推近，用于零件/接口特写。</p>
+        <div class="list" id="ins_list"></div>
+        <button type="button" class="add" onclick="addIns()">+ 添加特写</button>
+      </div>
+    </div>
+    <div class="opt" style="margin-top:12px">
+      <div class="inline"><label>水印 / 角标</label><div class="switch"><input type="checkbox" id="wm_on"><span class="slider"></span></div></div>
+      <label>水印文字</label><input type="text" id="wm_text" placeholder="例：@你的账号">
+    </div>
+  </section>
+
+  <!-- 9 音频 -->
+  <section class="card full">
+    <h2><span class="no">09</span>背景音乐 BGM · easy-video-maker 原创合成</h2>
+    <p class="desc">可复用你在 easy-video-maker 里的原创合成逻辑：96 秒 WAV，循环覆盖任意时长，无版权风险、无需外部音源。</p>
+    <div class="inline"><label>启用 BGM</label><div class="switch"><input type="checkbox" id="bgm_on"><span class="slider"></span></div></div>
+    <div class="grid2">
+      <div><label>BGM 来源</label><select id="bgm_mode" onchange="updBgm()">
+        <option value="generate">generate · 用 easy-video-maker 自动生成（推荐）</option>
+        <option value="file">file · 本地文件</option>
+        <option value="url">url · 链接</option>
+      </select></div>
+      <div id="bgm_src_box" style="display:none"><label>BGM 文件（路径或链接）</label><input type="text" id="bgm_src" placeholder="/Users/.../bgm.wav 或 https://..."></div>
+    </div>
+    <div class="bgmbox" id="bgm_gen_box">
+      <div class="grid2">
+        <div><label>曲风预设</label><select id="bgm_style" onchange="updBgm()"></select></div>
+        <div><label>输出 WAV 路径</label><input type="text" id="bgm_out"></div>
+      </div>
+      <div class="hint" id="bgm_note"></div>
+      <code id="bgm_cmd"></code>
+      <div class="rowbtn"><button type="button" class="ghost" onclick="copyBgmCmd()">复制生成命令</button></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div><label>音量（0-1）</label><input type="number" id="bgm_vol" value="0.18" step="0.01" min="0" max="1"></div>
+      <div><label>闪避降幅 dB</label><input type="number" id="bgm_duck" value="-12"></div>
+    </div>
+    <div class="inline"><label>循环播放</label><div class="switch"><input type="checkbox" id="bgm_loop" checked><span class="slider"></span></div></div>
+  </section>
+
+  <!-- 10 审片 -->
+  <section class="card">
+    <h2><span class="no">10</span>审片关卡</h2>
+    <p class="desc">全片渲染前先出抽帧核对图 + EDL 摘要，确认后再渲染，避免白跑。</p>
+    <div class="inline"><label>启用审片关卡</label><div class="switch"><input type="checkbox" id="rev_on" checked><span class="slider"></span></div></div>
+    <label>抽帧核对点数量</label><input type="number" id="rev_pts" value="8" min="2">
+  </section>
+
+  <!-- 11 特殊要求 -->
+  <section class="card">
+    <h2><span class="no">11</span>特殊要求</h2>
+    <p class="desc">任何上面没覆盖到的要求写这里，会原样带进任务包 instructions。</p>
+    <textarea id="special" placeholder="例：开头 5 秒不要出现人脸；飞轮部分一定要用 detail.jpg 特写；结尾定格 2 秒……"></textarea>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="status" id="status">填写完毕点击右侧生成任务包（生成前自动校验）</div>
+  <div>
+    <button type="button" class="ghost" onclick="validateForm()">校验</button>
+    <button type="button" class="ghost" onclick="previewJSON()">预览 JSON</button>
+    <button type="button" class="gen" onclick="generate()">生成任务包 JSON</button>
+  </div>
+</div></footer>
+
+<!-- 校验报告 -->
+<div class="modal" id="vbox"><div class="box">
+  <h3>工程校验报告 · videdit-task-pack/2</h3>
+  <div class="vsum" id="vsum"></div>
+  <div id="vbody"></div>
+  <div class="pbar">
+    <button type="button" class="ghost" onclick="closeV()">返回修改</button>
+    <button type="button" class="gen" id="vforce" onclick="forceGenerate()">生成并预览</button>
+  </div>
+</div></div>
+
+<!-- JSON 预览 -->
+<div class="modal" id="preview"><div class="box">
+  <h3>任务包预览 · videdit-task-pack/2</h3>
+  <pre id="preview_code"></pre>
+  <div class="pbar">
+    <button type="button" class="ghost" onclick="closePreview()">关闭</button>
+    <button type="button" class="ghost" onclick="copyJSON()">复制 JSON</button>
+    <button type="button" class="gen" onclick="downloadJSON()">下载 .json 文件</button>
+  </div>
+</div></div>
+
+<script>
+/* ---------- 工具 ---------- */
+const $ = id => document.getElementById(id);
+const ck = id => $(id).checked;
+const val = id => $(id).value.trim();
+const setStatus = t => { $('status').textContent = t; };
+let lastJSON = null;
+let imported = [];
+let pendingPack = null;
+
+const RES = {"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080],"4:5":[1080,1350],
+  "3:4":[1080,1440],"2.39:1":[2048,858]};
+function updRes(){
+  const r = RES[val('out_aspect')];
+  if(r){ $('out_w').value=r[0]; $('out_h').value=r[1]; }
+  $('fixed_box').style.display = val('out_dur')==='fixed' ? 'block' : 'none';
+}
+$('out_dur').addEventListener('change', updRes);
+
+/* ---------- 动态列表 ---------- */
+function rowHTML(kind, i){
+  const del = `<button type="button" class="del" onclick="delRow(this)">删除</button>`;
+  if(kind==='vid') return `<div class="item">
+    <input type="text" data-k="source" placeholder="SharePoint/Drive 链接 或 本机路径">
+    <select data-k="sourceType" style="flex:0 0 118px"><option value="url">url</option><option value="local">local</option><option value="sharepointFolder">文件夹</option></select>
+    <input type="text" data-k="note" placeholder="内容备注" style="flex:0 0 130px">
+    <input type="number" data-k="priority" value="1" min="1" style="flex:0 0 62px" title="优先级">
+    ${del}</div>`;
+  if(kind==='img') return `<div class="item">
+    <input type="text" data-k="source" placeholder="图片链接 或 本机路径">
+    <input type="number" data-k="defaultDurationSec" value="3" min="1" style="flex:0 0 90px" title="默认时长秒">
+    <input type="text" data-k="note" placeholder="备注" style="flex:0 0 150px">
+    ${del}</div>`;
+  if(kind==='title') return `<div class="item">
+    <input type="text" data-k="text" placeholder="标题文字">
+    <input type="number" data-k="atSec" value="0" min="0" style="flex:0 0 80px" title="出现秒数">
+    <input type="number" data-k="durationSec" value="3" min="1" style="flex:0 0 90px" title="持续秒数">
+    ${del}</div>`;
+  if(kind==='kw') return `<div class="item">
+    <input type="text" data-k="text" placeholder="关键词，如 Deore M6100">
+    <select data-k="trigger" style="flex:0 0 108px"><option value="script">文稿触发</option><option value="time">时间点</option></select>
+    <input type="number" data-k="atSec" value="0" min="0" style="flex:0 0 78px" title="秒数(时间点触发时)">
+    ${del}</div>`;
+  if(kind==='ins') return `<div class="item">
+    <input type="text" data-k="source" placeholder="图片路径/链接">
+    <input type="number" data-k="atSec" value="60" min="0" style="flex:0 0 78px" title="插入秒数">
+    <input type="number" data-k="durationSec" value="2" min="1" style="flex:0 0 90px" title="持续秒数">
+    <select data-k="effect" style="flex:0 0 100px"><option value="zoom_in">推近</option><option value="none">静态</option></select>
+    ${del}</div>`;
+}
+function addRow(listId, kind, pre){
+  const wrap = document.createElement('div');
+  wrap.className='item-wrap';
+  wrap.innerHTML = rowHTML(kind);
+  if(pre) Object.keys(pre).forEach(k=>{ const el=wrap.querySelector(`[data-k="${k}"]`); if(el) el.value=pre[k]; });
+  $(listId).appendChild(wrap);
+}
+function delRow(btn){ btn.closest('.item-wrap').remove(); }
+function collect(listId){
+  return [...$(listId).querySelectorAll('.item-wrap')].map(w=>{
+    const o={}; w.querySelectorAll('[data-k]').forEach(el=>{
+      const k=el.dataset.k;
+      o[k] = el.tagName==='SELECT'||el.type==='number' ? (el.type==='number'? Number(el.value): el.value) : el.value.trim();
+    });
+    return o;
+  }).filter(o=> Object.values(o).some(v=> v!=='' && v!==0 || typeof v==='number'));
+}
+const addVid=()=>addRow('vid_list','vid');
+const addImg=()=>addRow('img_list','img');
+const addTitle=()=>addRow('title_list','title');
+const addKw=()=>addRow('kw_list','kw');
+const addIns=()=>addRow('ins_list','ins');
+
+/* ---------- 词表预设 ---------- */
+const PRESETS = {
+  '自行车配件':['后拨特写','飞轮齿片','链条','指拨','手握零件','整车','轮组','工具操作','包装盒'],
+  'LED硬件':['LED模组背面','红黑电源线','灰色排线','电源供应器','接收卡','电钻操作','人手接线','成堆模组'],
+  '美食探店':['菜品特写','烹饪过程','店面环境','厨师操作','餐桌','排队人群','招牌'],
+  '旅行风景':['山景','海景','城市天际线','街道','夜景霓虹','人群','天空']
+};
+function initPresets(){
+  const box=$('vis_presets');
+  Object.keys(PRESETS).forEach(name=>{
+    const s=document.createElement('span'); s.textContent=name;
+    s.onclick=()=>{ $('vis_labels').value = PRESETS[name].join('\n'); };
+    box.appendChild(s);
+  });
+}
+
+/* ---------- BGM：easy-video-maker 原创合成 ---------- */
+const EVM_ROOT = '~/easy-video-maker/video-toolkit';
+const BGM_STYLES = {
+  march:   {label:'号角进行曲 · 激昂（132 BPM）', script:'gen_bgm.py',          out:'bgm.wav',         bpm:132, note:'铜管号角 + 拨弦低音 + 定音鼓，昂扬号召感'},
+  strings: {label:'弦乐激昂 · 电影感（126 BPM）', script:'gen_bgm_strings.py',  out:'bgm-strings.wav', bpm:126, note:'小提琴主旋律 + 大提琴对位 + 小镲，适合测评/叙事'},
+  catchy:  {label:'抓耳主题曲 · 轻快（126 BPM）', script:'gen_bgm_catchy.py',   out:'bgm-catchy.wav',  bpm:126, note:'明亮号角 lead，适合轻松/亲和内容'},
+  fusion:  {label:'民乐融合 · 中国风（126 BPM）', script:'gen_bgm_fusion.py',   out:'bgm-fusion.wav',  bpm:126, note:'五声音阶 × 进行曲编制'},
+  rock:    {label:'摇滚强力 · 高能（126 BPM）',   script:'gen_bgm_rock.py',     out:'bgm-rock.wav',    bpm:126, note:'失真电吉他强力和弦 + 双踩；须在 toolkit 目录运行'},
+  rock2:   {label:'失真吉他 · 硬摇滚（126 BPM）', script:'gen_bgm_rock2.py',    out:'bgm-rock2.wav',   bpm:126, note:'全程高能量失真吉他，须在 toolkit 目录运行'},
+  choral:  {label:'合唱呼喊 · 英雄感（126 BPM）', script:'gen_bgm_choral.py',   out:'bgm-choral.wav',  bpm:126, note:'三声部合唱 + 呼喊动机，须在 toolkit 目录运行'}
+};
+function initBgm(){
+  const sel=$('bgm_style');
+  Object.keys(BGM_STYLES).forEach(k=>{
+    const o=document.createElement('option'); o.value=k; o.textContent=BGM_STYLES[k].label; sel.appendChild(o);
+  });
+  sel.value='strings';
+  updBgm();
+}
+function bgmCommand(){
+  const s=BGM_STYLES[val('bgm_style')] || BGM_STYLES.strings;
+  return 'cd '+EVM_ROOT+' && python3 scripts/bgm/'+s.script;
+}
+function updBgm(){
+  const mode=val('bgm_mode');
+  $('bgm_src_box').style.display = mode==='generate' ? 'none' : 'block';
+  $('bgm_gen_box').style.display  = mode==='generate' ? 'block' : 'none';
+  const s=BGM_STYLES[val('bgm_style')] || BGM_STYLES.strings;
+  $('bgm_out').value = EVM_ROOT+'/public/audio/'+s.out;
+  $('bgm_note').textContent = s.note+' · 生成 96 秒原创 WAV，开启循环即可覆盖任意成片时长；纯 Python 合成，无外部依赖与版权风险。';
+  $('bgm_cmd').textContent = bgmCommand();
+}
+function copyBgmCmd(){
+  const t=bgmCommand();
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>setStatus('BGM 生成命令已复制'));
+  else setStatus('请手动复制命令：'+t);
+}
+
+/* ---------- 拖拽导入：路径识别与分类 ---------- */
+const EXTS = {
+  video:['mp4','mov','m4v','webm','avi','mkv','m2ts','ts'],
+  image:['jpg','jpeg','png','webp','gif','heic','bmp'],
+  audio:['wav','mp3','m4a','aac','flac','ogg'],
+  script:['rtf','txt','md','srt','vtt','doc','docx'],
+  json:['json']
+};
+function classify(name){
+  const ext=(String(name).split('.').pop()||'').toLowerCase();
+  for(const k of Object.keys(EXTS)) if(EXTS[k].includes(ext)) return k;
+  return 'other';
+}
+function joinPath(base, rel){
+  if(!base) return rel||'';
+  return String(base).replace(/\/+$/,'')+'/'+String(rel||'').replace(/^\/+/,'');
+}
+function resolvePath(rel){
+  const base=val('imp_base') || localStorage.getItem('videdit.baseDir') || '';
+  return base ? joinPath(base, rel) : (rel||'');
+}
+function inferBase(paths){
+  const abs=paths.filter(p=>p && p.startsWith('/')).map(p=>p.split('/'));
+  if(abs.length<2) return '';
+  let i=0;
+  while(i<abs[0].length-1 && abs.every(a=>a[i]===abs[0][i])) i++;
+  return abs[0].slice(0,i).join('/');
+}
+function readDir(entry, prefix, depth){
+  return new Promise(resolve=>{
+    if(depth>12){ resolve([]); return; }
+    const reader=entry.createReader(); const acc=[];
+    const run=()=>reader.readEntries(entries=>{
+      if(!entries.length){ Promise.all(acc).then(a=>resolve(a.flat())); return; }
+      entries.forEach(e=>{
+        const rel = prefix ? prefix+'/'+e.name : e.name;
+        if(e.isFile) acc.push(new Promise(r=>e.file(f=>r([{file:f, rel:rel}]))));
+        else if(e.isDirectory) acc.push(readDir(e, rel, depth+1));
+      });
+      run();
+    }, ()=>resolve([]));
+    run();
+  });
+}
+async function ingestFiles(list){
+  for(const it of list){
+    const f=it.file;
+    const type=classify(f.name);
+    const abs = f.path || null;                 // Electron / 部分内嵌浏览器会暴露绝对路径
+    const path = abs || resolvePath(it.rel || f.webkitRelativePath || f.name);
+    const item={name:f.name, rel:it.rel||f.name, path:path, type:type, pack:null, warn:''};
+    if(type==='json'){
+      try{
+        const text = await f.text();
+        const obj = JSON.parse(text);
+        if(obj && obj.schema==='videdit-task-pack/2'){ item.type='json-pack'; item.pack=obj; }
+        else item.type='json-script';
+      }catch(e){ item.warn='JSON 解析失败'; }
+    }
+    imported.push(item);
+  }
+  const inferred=inferBase(imported.map(i=>i.path));
+  if(inferred && !val('imp_base')){
+    $('imp_base').value=inferred;
+    localStorage.setItem('videdit.baseDir', inferred);
+    imported.forEach(i=>{ if(!i.path.startsWith('/')) i.path=joinPath(inferred, i.rel); });
+  }
+  if(val('imp_base')) localStorage.setItem('videdit.baseDir', val('imp_base'));
+  renderImported();
+  if(ck('imp_auto')) applyImports();
+}
+async function handleDrop(e){
+  e.preventDefault();
+  $('dropzone').classList.remove('drag');
+  const items=[...(e.dataTransfer.items||[])];
+  const collected=[];
+  for(const it of items){
+    if(it.kind!=='file') continue;
+    const entry = it.webkitGetAsEntry ? it.webkitGetAsEntry() : null;
+    if(entry){
+      if(entry.isFile){
+        const f=await new Promise(r=>entry.file(r));
+        collected.push({file:f, rel:entry.fullPath||f.name});
+      } else if(entry.isDirectory){
+        collected.push(...await readDir(entry, entry.name, 0));
+      }
+    } else {
+      const f=it.getAsFile(); if(f) collected.push({file:f, rel:f.webkitRelativePath||f.name});
+    }
+  }
+  if(!collected.length){
+    for(const f of (e.dataTransfer.files||[])) collected.push({file:f, rel:f.webkitRelativePath||f.name});
+  }
+  if(collected.length) await ingestFiles(collected);
+
+  const uri=e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text/plain');
+  if(uri && /^https?:\/\//i.test(uri.trim())){
+    const u=uri.trim().split('\n')[0];
+    addRow('vid_list','vid',{source:u, sourceType:/sharepoint.*(folder|:f:|\/Documents\/)/i.test(u)?'sharepointFolder':'url', note:'拖入链接', priority:1});
+    setStatus('已识别链接并加入视频素材');
+  }
+}
+function renderImported(){
+  $('imp_list').innerHTML = imported.length ? imported.map((it,i)=>{
+    const kind={video:'视频',image:'图片',audio:'音频',script:'脚本',json:'JSON',
+      'json-pack':'任务包','json-script':'脚本JSON',other:'其他'}[it.type]||'其他';
+    const cls={video:'k-video',image:'k-image',audio:'k-audio',script:'k-script',json:'k-json',
+      'json-pack':'k-json','json-script':'k-json',other:'k-other'}[it.type]||'k-other';
+    const shown=(it.path&&it.path.startsWith('/'))?it.path:(it.path||'⟨相对路径⟩ '+it.rel);
+    return `<div class="imp"><span class="kind ${cls}">${kind}</span><span class="nm" title="${it.name}">${it.name}</span>`+
+      `<span class="pa ${it.warn?'bad':''}" title="${shown}">${it.warn?it.warn:shown}</span>`+
+      `<button class="rm" onclick="removeImport(${i})">×</button></div>`;
+  }).join('') : '<div class="imp"><span class="pa">尚未拖入文件。支持整个文件夹递归导入。</span></div>';
+}
+function removeImport(i){ imported.splice(i,1); renderImported(); }
+function clearImports(){ imported=[]; renderImported(); setStatus('导入清单已清空'); }
+function applyImports(){
+  if(!imported.length){ setStatus('导入清单为空'); return; }
+  let nar=false, scr=false, bgm=false, added=0;
+  const packs=[];
+  for(const it of imported){
+    const p=it.path||resolvePath(it.rel);
+    if(it.type==='json-pack'){ packs.push(it.pack); continue; }
+    if(it.type==='audio'){
+      if(!nar && /(bgm|music|音乐|配乐)/i.test(it.name)){
+        $('bgm_src').value=p; $('bgm_mode').value='file'; $('bgm_on').checked=true; updBgm(); bgm=true; continue;
+      }
+      if(!nar){ $('nar_src').value=p; nar=true; continue; }
+      if(!bgm){ $('bgm_src').value=p; $('bgm_mode').value='file'; $('bgm_on').checked=true; updBgm(); bgm=true; }
+    } else if(it.type==='script' || it.type==='json-script'){
+      if(!scr && /\.(rtf|txt|md|srt|vtt)$/i.test(it.name)){ $('nar_script').value=p; scr=true; }
+    } else if(it.type==='video'){
+      addRow('vid_list','vid',{source:p, sourceType:'local', note:it.name, priority:1}); added++;
+    } else if(it.type==='image'){
+      addRow('img_list','img',{source:p, defaultDurationSec:3, note:it.name}); added++;
+    }
+  }
+  if(packs.length){
+    $('json_in').value=JSON.stringify(packs[0], null, 2);
+    setStatus('检测到任务包 JSON：已放入校验框，请点「校验这段 JSON」确认后再载入');
+    validatePastedJSON();
+  } else {
+    setStatus(`已识别 ${imported.length} 项（视频/图片 ${added} 项${nar?' · 配音 1':''}${scr?' · 脚本 1':''}${bgm?' · BGM 1':''}）`);
+  }
+}
+
+/* ---------- 工程校验 ---------- */
+function validate(pack){
+  const errors=[], warnings=[];
+  const E=(s,f,m)=>errors.push({s,f,m}), W=(s,f,m)=>warnings.push({s,f,m});
+  const o=(pack&&pack.output)||{}, n=(pack&&pack.narration)||{}, m=(pack&&pack.materials)||{};
+  const v=(pack&&pack.vision)||{}, ed=(pack&&pack.editing)||{}, ov=(pack&&pack.overlays)||{};
+  const au=(pack&&pack.audio)||{}, rv=(pack&&pack.review)||{};
+  const fib=(x,d)=> (typeof x==='number'&&isFinite(x))?x:d;
+
+  // 契约与内容
+  if((pack&&pack.schema)!=='videdit-task-pack/2') E('契约','json_in','schema 必须是 videdit-task-pack/2');
+  if(!(pack&&pack.meta&&String(pack.meta.title||'').trim())) W('内容','meta_title','任务标题为空，将使用「未命名视频任务」');
+
+  // 输出规格
+  const w=fib(o.resolution&&o.resolution[0],0), h=fib(o.resolution&&o.resolution[1],0);
+  if(w<=0||h<=0) E('输出','out_w','分辨率宽/高必须为正数');
+  else if(w%2||h%2) W('输出','out_w','宽高为奇数，H.264 编码可能失败，建议使用偶数');
+  const ratio=RES[o.aspectRatio];
+  if(ratio && w>0 && h>0 && Math.abs(w/h-ratio[0]/ratio[1])>0.06)
+    W('输出','out_aspect',`画幅 ${o.aspectRatio} 与 ${w}×${h} 不一致，请确认是否需要自定义`);
+  if(o.durationPolicy==='fixed' && fib(o.fixedSec,0)<=0) E('输出','out_fixed','固定时长模式下必须填写大于 0 的秒数');
+  if(![24,30,60].includes(fib(o.fps,30))) W('输出','out_fps','fps 非 24/30/60，部分平台兼容性下降');
+
+  // 配音与脚本
+  const src=String(n.source||'').trim();
+  if(!src) E('配音','nar_src','缺少配音文件地址');
+  else if(!/^https?:\/\//i.test(src) && !src.startsWith('/')) W('配音','nar_src','本地配音建议使用绝对路径（可从 Finder 复制）');
+  if(src && /\.(wav|mp3|m4a|aac|flac|ogg)$/i.test(src)===false && /^https?:/i.test(src)===false)
+    W('配音','nar_src','配音扩展名不是常见音频格式，请确认');
+  const needScript=(ov.subtitles&&ov.subtitles.enabled&&ov.subtitles.source==='script') ||
+                   (ov.keywords&&ov.keywords.enabled&&(ov.keywords.items||[]).some(k=>k.trigger==='script'));
+  if(needScript && !String(n.script||'').trim()) E('脚本','nar_script','字幕来源或关键词使用了「文稿触发」，必须提供脚本文件');
+  if(n.asr && n.asr.enabled && n.asr.alignMode==='paragraph') W('配音','nar_align','段落匀速对齐关联度低，建议改用 word 或 sentence');
+
+  // 素材
+  const videos=(m.videos||[]).filter(x=>x&&String(x.source||'').trim());
+  const images=(m.images||[]).filter(x=>x&&String(x.source||'').trim());
+  if(!videos.length && !images.length) E('素材','vid_list','至少需要 1 个视频或图片素材');
+  const all=[...videos,...images];
+  const seen=new Set();
+  all.forEach(x=>{
+    const s=String(x.source).trim();
+    if(x.sourceType==='sharepointFolder' && !/^https?:\/\//i.test(s)) E('素材','vid_list','sharepointFolder 类型必须是 http(s) 链接');
+    if(x.sourceType==='local' && !s.startsWith('/') && !/^https?:/i.test(s)) W('素材','vid_list','本地素材建议用绝对路径：'+s);
+    if(seen.has(s)) W('素材','vid_list','素材地址重复，可能无意义复用：'+s); seen.add(s);
+    const ext=(s.split('?')[0].split('.').pop()||'').toLowerCase();
+    if(ext && EXTS.video.concat(EXTS.image).includes(ext)===false && !/^https?:/i.test(s)) W('素材','vid_list','未知素材扩展名：.'+ext);
+  });
+  if(v && v.matchMode==='semantic_search') W('素材理解','vis_mode','semantic_search 需要 LLM rerank 端点；未配置将退化为 CLIP 零样本');
+  const labels=(v.labels||[]).filter(Boolean);
+  if(v.matchMode && !labels.length) E('素材理解','vis_labels','语义检索/零样本打标需要至少 1 个内容标签词');
+  else if(labels.length<3) W('素材理解','vis_labels','标签少于 3 个，匹配精度有限，建议补充贴近素材的候选词');
+
+  // 编排
+  const mn=fib(ed.shotMinSec,3), mx=fib(ed.shotMaxSec,7);
+  if(mn<1||mx<1) E('编排','ed_min','镜头时长必须大于 0 秒');
+  if(mn>mx) E('编排','ed_max','最短镜头不能超过最长镜头');
+  if(mx>30) W('编排','ed_max','单镜头超过 30 秒，观感偏拖沓');
+  const cov=fib(ed.coverageTarget,0.85);
+  if(cov<0||cov>1) E('编排','ed_cover','覆盖率目标应在 0~100% 之间');
+  if(cov>0.85 && all.length<5) W('编排','ed_cover','素材数较少但覆盖率目标很高，成片可能出现重复');
+  if(fib(ed.maxReusePerClip,1)<1) E('编排','ed_reuse','单镜头复用上限至少为 1');
+
+  // 叠加层
+  const sm=fib(ov.subtitles&&ov.subtitles.maxCharsPerLine,16);
+  if(ov.subtitles&&ov.subtitles.enabled && (sm<4||sm>40)) W('叠加','sub_max','每行字数建议在 4~40 之间');
+  [['titles','title_list','title_on','text'],['keywords','kw_list','kw_on','text'],
+   ['detailInserts','ins_list','ins_on','source']].forEach(([key,listId,sw,field])=>{
+    const cfg=ov[key]||{};
+    if(cfg.enabled){
+      const items=(cfg.items||[]).filter(x=>x&&String(x[field]||'').trim());
+      if(!items.length) E('叠加',listId,(key==='titles'?'标题':key==='keywords'?'关键词':'特写')+'已开启但没有有效条目');
+      items.forEach(it=>{
+        if(fib(it.atSec,-1)<0) E('叠加',listId,'出现时间点不能为负数');
+        if('durationSec' in it && fib(it.durationSec,0)<=0) E('叠加',listId,'持续时间必须大于 0');
+      });
+    }
+  });
+  if(ov.watermark&&ov.watermark.enabled && !String(ov.watermark.text||'').trim()) E('叠加','wm_text','水印已开启但文字为空');
+
+  // 音频
+  const bgm=au.bgm||{};
+  if(bgm.enabled){
+    if(bgm.mode==='generate'){
+      if(!BGM_STYLES[bgm.style]) E('音频','bgm_style','未知 BGM 曲风预设：'+String(bgm.style));
+      if(!(bgm.generate&&bgm.generate.script)) E('音频','bgm_style','自动生成模式缺少生成脚本路径');
+    } else if(!String(bgm.source||'').trim()) E('音频','bgm_src','BGM 已开启但未提供文件地址');
+    const vol=fib(bgm.volume,-1); if(vol<0||vol>1) E('音频','bgm_vol','BGM 音量应在 0~1 之间');
+    if(bgm.ducking && fib(bgm.ducking.reduceDb,0)>0) W('音频','bgm_duck','闪避降幅为正值会放大 BGM，建议填负数（如 -12）');
+    if(!bgm.loop) W('音频','bgm_loop','BGM 未开启循环，长成片可能中途静音（生成源仅 96 秒）');
+  }
+
+  // 审片
+  if(rv.checkpoint && fib(rv.samplePoints,0)<2) E('审片','rev_pts','抽帧核对点至少 2 个');
+
+  return {errors,warnings};
+}
+function showV(res){
+  const er=res.errors.length, wa=res.warnings.length;
+  $('vsum').innerHTML =
+    `<span class="${er?'v-err':'v-ok'}">错误 ${er}</span>`+
+    `<span class="${wa?'v-warn':'v-ok'}">警告 ${wa}</span>`+
+    `<span class="v-ok">已检查 9 类工程约束</span>`;
+  let html='';
+  if(!er && !wa) html='<div class="vrow" style="border-left-color:var(--ok);background:#f0fbf4"><b>通过</b>任务包符合 videdit-task-pack/2 工程要求，可以生成。</div>';
+  res.errors.forEach(x=>{ html+=`<div class="vrow" data-f="${x.f}"><b>[${x.s}]</b>${x.m}</div>`; });
+  res.warnings.forEach(x=>{ html+=`<div class="vrow w" data-f="${x.f}"><b>[${x.s}]</b>${x.m}</div>`; });
+  $('vbody').innerHTML=html;
+  $('vbody').querySelectorAll('[data-f]').forEach(el=>{
+    el.onclick=()=>{ const t=$(el.dataset.f); if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.focus(); } };
+  });
+  $('vforce').style.display = er ? 'none' : 'inline-block';
+  $('vbox').style.display='block';
+}
+function closeV(){ $('vbox').style.display='none'; }
+function validateForm(){
+  const res=validate(buildPack());
+  lastJSON=buildPack();
+  showV(res);
+  return res;
+}
+function validatePastedJSON(){
+  let obj;
+  try{ obj=JSON.parse(val('json_in')); }
+  catch(e){ showV({errors:[{s:'JSON',f:'json_in',m:'无法解析 JSON：'+e.message}],warnings:[]}); return; }
+  showV(validate(obj));
+}
+function loadPastedJSON(){
+  let p;
+  try{ p=JSON.parse(val('json_in')); }
+  catch(e){ alert('JSON 解析失败：'+e.message); return; }
+  const res=validate(p);
+  if(res.errors.length){ showV(res); return; }
+  applyPackToForm(p);
+  closeV();
+  setStatus('任务包已载入表单，可继续修改后生成');
+}
+function applyPackToForm(p){
+  const s=(id,v)=>{ const el=$(id); if(el && v!==undefined && v!==null) el.value=v; };
+  const b=(id,v)=>{ const el=$(id); if(el) el.checked=!!v; };
+  s('meta_title',p.meta&&p.meta.title); s('meta_note',p.meta&&p.meta.note);
+  const o=p.output||{};
+  s('out_aspect',o.aspectRatio); if(o.resolution){ s('out_w',o.resolution[0]); s('out_h',o.resolution[1]); }
+  s('out_policy',o.framePolicy); s('out_dur',o.durationPolicy); s('out_fps',o.fps);
+  if(o.fixedSec) s('out_fixed',o.fixedSec); updRes();
+  const n=p.narration||{}; s('nar_src',n.source); s('nar_script',n.script);
+  s('nar_align',n.asr&&n.asr.alignMode); s('nar_lang',n.asr&&n.asr.language);
+  b('nar_asr',n.asr&&n.asr.enabled);
+  ['vid_list','img_list','title_list','kw_list','ins_list'].forEach(id=>$(id).innerHTML='');
+  (p.materials&&p.materials.videos||[]).forEach(x=>addRow('vid_list','vid',x));
+  (p.materials&&p.materials.images||[]).forEach(x=>addRow('img_list','img',x));
+  const v=p.vision||{}; s('vis_mode',v.matchMode); s('vis_labels',(v.labels||[]).join('\n'));
+  b('face_on',v.faceFilter&&v.faceFilter.enabled); b('face_strict',v.faceFilter&&v.faceFilter.strict);
+  const ed=p.editing||{}; s('ed_strategy',ed.strategy); s('ed_min',ed.shotMinSec); s('ed_max',ed.shotMaxSec);
+  s('ed_cover',Math.round((ed.coverageTarget||0)*100)); s('ed_reuse',ed.maxReusePerClip);
+  b('ed_adj',ed.diversity&&ed.diversity.noAdjacentRepeat); s('ed_trans',ed.transition&&ed.transition.betweenSentences);
+  const ov=p.overlays||{};
+  b('sub_on',ov.subtitles&&ov.subtitles.enabled); s('sub_src',ov.subtitles&&ov.subtitles.source);
+  s('sub_style',ov.subtitles&&ov.subtitles.style); s('sub_max',ov.subtitles&&ov.subtitles.maxCharsPerLine);
+  b('title_on',ov.titles&&ov.titles.enabled); (ov.titles&&ov.titles.items||[]).forEach(x=>addRow('title_list','title',x));
+  b('kw_on',ov.keywords&&ov.keywords.enabled); (ov.keywords&&ov.keywords.items||[]).forEach(x=>addRow('kw_list','kw',x));
+  b('ins_on',ov.detailInserts&&ov.detailInserts.enabled); (ov.detailInserts&&ov.detailInserts.items||[]).forEach(x=>addRow('ins_list','ins',x));
+  b('wm_on',ov.watermark&&ov.watermark.enabled); s('wm_text',ov.watermark&&ov.watermark.text);
+  const bgm=(p.audio&&p.audio.bgm)||{};
+  b('bgm_on',bgm.enabled); s('bgm_mode',bgm.mode||'file'); s('bgm_src',bgm.source);
+  s('bgm_style',bgm.style||'strings'); if(bgm.generate&&bgm.generate.output) s('bgm_out',bgm.generate.output);
+  s('bgm_vol',bgm.volume); s('bgm_duck',bgm.ducking&&bgm.ducking.reduceDb); b('bgm_loop',bgm.loop);
+  updBgm();
+  const rv=p.review||{}; b('rev_on',rv.checkpoint); s('rev_pts',rv.samplePoints);
+  s('special',(p.instructions||[]).find(x=>String(x).startsWith('特殊要求：'))?.slice(5)||'');
+  lastJSON=p;
+}
+
+/* ---------- 生成 JSON ---------- */
+function buildPack(){
+  const aspect = val('out_aspect');
+  const labels = $('vis_labels').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const videos = collect('vid_list').filter(v=>v.source);
+  const images = collect('img_list').filter(v=>v.source);
+  const titles = ck('title_on') ? collect('title_list').filter(v=>v.text) : [];
+  const kws = ck('kw_on') ? collect('kw_list').filter(v=>v.text) : [];
+  const ins = ck('ins_on') ? collect('ins_list').filter(v=>v.source) : [];
+  const bgmMode=val('bgm_mode');
+  const style=BGM_STYLES[val('bgm_style')]||BGM_STYLES.strings;
+
+  const instructions = [
+    '按 narration.asr.alignMode 用 faster-whisper 生成配音时间戳，切点落在语义节点',
+    `按 editing.strategy 编排镜头，覆盖率目标 ${val('ed_cover')}%，单镜头复用上限 ${val('ed_reuse')}`,
+    '素材理解按 vision.matchMode 执行；faceFilter 开启时剔除含脸镜头',
+    ck('rev_on') ? `渲染全片前先出 ${val('rev_pts')} 点抽帧核对图与 EDL 摘要，人工确认后再渲染` : '直接渲染全片',
+    '素材只在 scratchpad 暂存，用完清理；渲染用本地 ffmpeg，成片按输出规格交付'
+  ];
+  if(ck('bgm_on') && bgmMode==='generate')
+    instructions.push(`BGM 用 easy-video-maker 原创合成脚本 ${style.script} 生成 96 秒 WAV（命令见 audio.bgm.generate.command），循环覆盖成片，音量 ${val('bgm_vol')}，人声处闪避 ${val('bgm_duck')}dB`);
+  const special = val('special');
+  if(special) instructions.push('特殊要求：'+special);
+
+  return {
+    schema:'videdit-task-pack/2',
+    meta:{title:val('meta_title')||'未命名视频任务', note:val('meta_note'), created:new Date().toISOString()},
+    output:{
+      aspectRatio:aspect,
+      resolution:[Number($('out_w').value), Number($('out_h').value)],
+      framePolicy:val('out_policy'),
+      fps:Number($('out_fps').value),
+      durationPolicy:val('out_dur'),
+      fixedSec: val('out_dur')==='fixed' ? Number($('out_fixed').value) : null
+    },
+    narration:{
+      source:val('nar_src'), sourceType: val('nar_src').startsWith('http') ? 'url' : 'local',
+      script:val('nar_script')||null,
+      asr:{enabled:ck('nar_asr'), model:'faster-whisper-small', wordLevel:val('nar_align')==='word',
+           language:val('nar_lang'), alignMode:val('nar_align')}
+    },
+    materials:{videos, images},
+    vision:{
+      model:'openai/clip-vit-base-patch32', matchMode:val('vis_mode'), labels,
+      faceFilter:{enabled:ck('face_on'), strict:ck('face_strict'), minFaceScore:0.30},
+      framesPerShot:1, topK:3
+    },
+    editing:{
+      strategy:val('ed_strategy'),
+      shotMinSec:Number($('ed_min').value), shotMaxSec:Number($('ed_max').value),
+      coverageTarget:Number($('ed_cover').value)/100,
+      maxReusePerClip:Number($('ed_reuse').value),
+      diversity:{noAdjacentRepeat:ck('ed_adj'), shuffleSeed:42, avoidSameLabelRun:3},
+      transition:{betweenSentences:val('ed_trans'), withinSentence:'cut'}
+    },
+    overlays:{
+      subtitles:{enabled:ck('sub_on'), source:val('sub_src'), style:val('sub_style'), maxCharsPerLine:Number($('sub_max').value)},
+      titles:{enabled:ck('title_on'), items:titles},
+      keywords:{enabled:ck('kw_on'), items:kws},
+      detailInserts:{enabled:ck('ins_on'), items:ins},
+      watermark:{enabled:ck('wm_on'), text:val('wm_text')}
+    },
+    audio:{
+      bgm:{
+        enabled:ck('bgm_on'), mode:bgmMode,
+        source:bgmMode==='generate' ? null : val('bgm_src'),
+        style:bgmMode==='generate' ? val('bgm_style') : null,
+        generate:bgmMode==='generate' ? {
+          engine:'easy-video-maker',
+          style:val('bgm_style'),
+          script:EVM_ROOT+'/scripts/bgm/'+style.script,
+          cwd:EVM_ROOT,
+          output:val('bgm_out'),
+          command:bgmCommand(),
+          bpm:style.bpm,
+          loopSec:96,
+          original:true,
+          copyright:'原创合成，无外部音源'
+        } : null,
+        volume:Number($('bgm_vol').value),
+        loop:ck('bgm_loop'),
+        ducking:{enabled:ck('bgm_on'), reduceDb:Number($('bgm_duck').value)}
+      },
+      narrationGainDb:0
+    },
+    review:{checkpoint:ck('rev_on'), mode:'contact_sheet', samplePoints:Number($('rev_pts').value)},
+    instructions
+  };
+}
+function generate(){
+  const pack=buildPack();
+  lastJSON=pack;
+  const res=validate(pack);
+  if(res.errors.length || res.warnings.length){ showV(res); return; }
+  previewJSON();
+  setStatus('任务包已生成：'+pack.materials.videos.length+' 个视频 · '+pack.materials.images.length+' 张图片');
+}
+function forceGenerate(){ closeV(); previewJSON(); setStatus('已按当前配置生成（含警告项）'); }
+function pretty(){ return JSON.stringify(lastJSON||buildPack(), null, 2); }
+function previewJSON(){
+  if(!lastJSON) lastJSON = buildPack();
+  $('preview_code').textContent = pretty();
+  $('preview').style.display='block';
+}
+function closePreview(){ $('preview').style.display='none'; }
+function copyJSON(){
+  const t = pretty();
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>setStatus('已复制到剪贴板'));
+  else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); setStatus('已复制到剪贴板'); }
+}
+function downloadJSON(){
+  const blob = new Blob([pretty()], {type:'application/json;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const name = (val('meta_title')||'videdit-task').replace(/[^\w\u4e00-\u9fa5-]/g,'_');
+  a.download = name+'.task-pack.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- 示例 / 重置 ---------- */
+function loadExample(){
+  $('meta_title').value='M6100 套件测评 · 竖屏成片';
+  $('meta_note').value='逐句语义对齐，人脸过滤严格，覆盖全部素材';
+  $('out_aspect').value='9:16'; $('out_policy').value='pad';
+  $('out_dur').value='follow_narration'; $('out_fps').value='30'; updRes();
+  $('nar_src').value='~/voice-studio-work/narration_calm.wav';
+  $('nar_script').value='~/voice-studio-work/script.json';
+  $('nar_align').value='word'; $('nar_asr').checked=true;
+  ['vid_list','img_list','title_list','kw_list','ins_list'].forEach(id=>$(id).innerHTML='');
+  addRow('vid_list','vid',{source:'https://tenant.sharepoint.com/personal/example_user/Documents/中转文件/M6100/IMG_8723.MOV?download=1',sourceType:'url',note:'整车展示',priority:1});
+  addRow('vid_list','vid',{source:'https://tenant.sharepoint.com/personal/example_user/Documents/中转文件/M6100/IMG_8724.MOV?download=1',sourceType:'url',note:'后拨飞轮维修',priority:2});
+  addRow('vid_list','vid',{source:'https://tenant.sharepoint.com/personal/example_user/Documents/中转文件/M6100/IMG_8725.MOV?download=1',sourceType:'url',note:'零件特写',priority:3});
+  $('vis_mode').value='semantic_search';
+  $('vis_labels').value=PRESETS['自行车配件'].join('\n');
+  $('face_on').checked=true; $('face_strict').checked=true;
+  $('ed_strategy').value='semantic_align'; $('ed_min').value='3'; $('ed_max').value='7';
+  $('ed_cover').value='90'; $('ed_reuse').value='3'; $('ed_adj').checked=true; $('ed_trans').value='fade';
+  $('sub_on').checked=true; $('sub_src').value='asr'; $('sub_style').value='bottom_bold'; $('sub_max').value='16';
+  $('title_on').checked=true;
+  addRow('title_list','title',{text:'320 块的 M6100 值不值？',atSec:0,durationSec:3});
+  $('kw_on').checked=true;
+  addRow('kw_list','kw',{text:'Deore M6100',trigger:'script',atSec:0});
+  addRow('kw_list','kw',{text:'飞轮 / 塔基',trigger:'script',atSec:0});
+  $('ins_on').checked=false;
+  $('bgm_on').checked=false; $('bgm_mode').value='generate'; $('bgm_style').value='strings';
+  $('bgm_vol').value='0.18'; $('bgm_duck').value='-12'; $('bgm_loop').checked=true; updBgm();
+  $('wm_on').checked=false; $('wm_text').value='';
+  $('rev_on').checked=true; $('rev_pts').value='8';
+  $('special').value='开头 5 秒不要出现人脸；结尾定格 2 秒。';
+  lastJSON=null;
+  setStatus('已载入 M6100 示例，可直接修改、校验或生成');
+}
+function resetAll(){
+  document.querySelectorAll('input[type=text],textarea').forEach(el=>el.value='');
+  document.querySelectorAll('input[type=number]').forEach(el=>{
+    if(el.id==='out_w')el.value=1080; else if(el.id==='out_h')el.value=1920;
+    else if(el.id==='ed_min')el.value=3; else if(el.id==='ed_max')el.value=7;
+    else if(el.id==='ed_cover')el.value=85; else if(el.id==='ed_reuse')el.value=3;
+    else if(el.id==='sub_max')el.value=16; else if(el.id==='bgm_vol')el.value=0.18;
+    else if(el.id==='bgm_duck')el.value=-12; else if(el.id==='rev_pts')el.value=8;
+  });
+  ['vid_list','img_list','title_list','kw_list','ins_list'].forEach(id=>$(id).innerHTML='');
+  imported=[]; renderImported(); lastJSON=null;
+  $('bgm_mode').value='generate'; $('bgm_style').value='strings'; updBgm();
+  setStatus('表单已清空');
+}
+
+/* ---------- 全局拖拽事件 ---------- */
+(function initDrag(){
+  const dz=$('dropzone');
+  dz.addEventListener('click',()=>$('dirPicker').click());
+  dz.addEventListener('dragenter',e=>{ e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragover',e=>{ e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+  dz.addEventListener('drop',handleDrop);
+  document.addEventListener('dragover',e=>e.preventDefault());
+  document.addEventListener('drop',e=>{ if(e.target!==dz && !dz.contains(e.target)) handleDrop(e); });
+  $('dirPicker').addEventListener('change',async e=>{
+    const fs=[...e.target.files].map(f=>({file:f, rel:f.webkitRelativePath||f.name}));
+    await ingestFiles(fs); e.target.value='';
+  });
+  $('filePicker').addEventListener('change',async e=>{
+    const fs=[...e.target.files].map(f=>({file:f, rel:f.webkitRelativePath||f.name}));
+    await ingestFiles(fs); e.target.value='';
+  });
+  $('imp_base').addEventListener('change',()=>{
+    if(val('imp_base')) localStorage.setItem('videdit.baseDir',val('imp_base'));
+    imported.forEach(i=>{ if(!i.path.startsWith('/') || i.path.startsWith('⟨')) i.path=resolvePath(i.rel); });
+    renderImported();
+  });
+})();
+
+/* ---------- 初始化 ---------- */
+initPresets(); initBgm(); updRes();
+$('imp_base').value = localStorage.getItem('videdit.baseDir') || '';
+renderImported();
+</script>
+</body>
+</html>
